@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POS - 50/50 SALON</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#eef2f7;color:#111827}
+.topbar{background:#0f2044;color:white;display:flex;align-items:center;gap:8px;padding:10px 14px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+.logo{font-weight:bold;font-size:20px;margin-right:12px}
+.logo span{color:#f97316}
+.topbar a{color:white;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px}
+.topbar a.active,.topbar a:hover{background:#2563eb}
+.layout{display:grid;grid-template-columns:1fr 340px;gap:14px;padding:14px}
+.panel{background:white;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.search{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:9px;margin:10px 0}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cats button{border:0;padding:9px 14px;border-radius:20px;background:#e5e7eb;cursor:pointer}
+.cats button.active{background:#f97316;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{border:1px solid #e5e7eb;border-radius:12px;padding:8px;background:white}
+.card img{width:100%;height:110px;object-fit:cover;object-position:top center;border-radius:9px;background:#e5e7eb;display:block}
+.card h3{font-size:14px;margin:7px 0 2px;min-height:34px}
+.card p{margin:2px 0 7px;color:#6b7280;font-size:13px}
+.price{font-weight:bold}
+.add{width:100%;border:0;background:#f97316;color:white;padding:9px;border-radius:8px;cursor:pointer;font-weight:bold}
+input,select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;margin:5px 0 10px}
+.cart-item{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #eee;padding:8px 0;font-size:14px}
+.qty button{width:24px;height:24px;border:0;border-radius:6px;cursor:pointer}
+.row{display:flex;justify-content:space-between;margin:7px 0}
+.total{font-size:20px;font-weight:bold}
+.pay{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:10px 0}
+.pay button{padding:10px;border:1px solid #d1d5db;background:white;border-radius:8px;cursor:pointer}
+.pay button.active{background:#111827;color:white}
+.big{width:100%;padding:13px;border:0;border-radius:9px;color:white;font-weight:bold;cursor:pointer;margin-top:8px}
+.charge{background:#16a34a;font-size:17px}
+.print{background:#111827}
+.whatsapp{background:#25D366}
+.clear{background:#dc2626}
+#receipt{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}}
+@media print{
+body *{visibility:hidden}
+#receipt,#receipt *{visibility:visible}
+#receipt{display:block!important;position:absolute;left:0;top:0;width:80mm;font-family:monospace;color:#000;padding:10px;background:white}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+<div class="logo">✂ 50<span>/</span>50 SALON</div>
+<a href="dashboard.html">Dashboard</a>
+<a href="pos.html" class="active">POS</a>
+<a href="hairstyles.html">Hairstyles</a>
+<a href="clients.html">Clients</a>
+<a href="appointments.html">Appointments</a>
+<a href="staff.html">Staff</a>
+<a href="reports.html">Reports</a>
+<a href="index.html">Logout</a>
+</div>
+
+<div class="layout">
+<div class="panel">
+<h2 style="margin:0">✂ Point of Sale</h2>
+<input class="search" id="search" placeholder="Search service..." oninput="showStyles()">
+<div class="cats">
+<button class="active" onclick="setCat('All',this)">All Services</button>
+<button onclick="setCat('Adult',this)">Adult</button>
+<button onclick="setCat('Kids',this)">Kids</button>
+<button onclick="setCat('Hair Relax',this)">Hair Relax</button>
+</div>
+<div class="grid" id="grid"></div>
+</div>
+
+<div class="panel">
+<h3 style="margin-top:0">Current Sale</h3>
+<label>Customer Name</label>
+<input id="client" placeholder="Walk-in Client">
+<label>WhatsApp Number</label>
+<input id="phone" placeholder="0712345678">
+<label>Barber / Staff</label>
+<select id="staff"></select>
+
+<div id="cart"></div>
+<div class="row"><span>Subtotal</span><b id="subtotal">R0.00</b></div>
+<div class="row total"><span>TOTAL</span><span id="total">R0.00</span></div>
+
+<div class="pay">
+<button class="active" onclick="setPay('Cash',this)">Cash</button>
+<button onclick="setPay('Card',this)">Card</button>
+<button onclick="setPay('EFT',this)">EFT</button>
+</div>
+
+<label>Amount Paid</label>
+<input id="paid" type="number" placeholder="0" oninput="calcChange()">
+<div class="row"><span>Change</span><b id="change">R0.00</b></div>
+
+<button class="big charge" id="chargeBtn" onclick="charge()">CHARGE R0.00</button>
+<button class="big print" onclick="printSlip()">🖨 Print Slip</button>
+<button class="big whatsapp" onclick="sendSlipWhatsApp()">💬 Send Slip WhatsApp</button>
+<button class="big clear" onclick="clearCart()">Clear Sale</button>
+</div>
+</div>
+
+<div id="receipt"></div>
+
+<script src="data.js"></script>
+<script>
+let styles=getStyles();
+let cart=[];
+let category="All";
+let payment="Cash";
+
+function money(n){return "R"+Number(n).toFixed(2);}
+
+function loadStaff(){
+let staff=getData("staff");
+if(staff.length==0)staff=[{name:"Barber 1"},{name:"Barber 2"}];
+document.getElementById("staff").innerHTML=staff.map(function(s){
+return '<option>'+s.name+'</option>';
+}).join("");
+}
+
+function setCat(cat,btn){
+category=cat;
+document.querySelectorAll(".cats button").forEach(function(b){b.classList.remove("active");});
+btn.classList.add("active");
+showStyles();
+}
+
+function showStyles(){
+let q=document.getElementById("search").value.toLowerCase();
+let html="";
+styles.forEach(function(s,i){
+if(category!="All"&&s.cat!=category)return;
+if(!s.name.toLowerCase().includes(q))return;
+html+='<div class="card">';
+html+='<img src="'+s.img+'" onerror="this.src=imgFade">';
+html+='<h3>'+s.name+'</h3>';
+html+='<p>'+s.cat+'<br><span class="price">'+money(s.price)+'</span></p>';
+html+='<button class="add" onclick="addToCart('+i+')">+ ADD TO CART</button>';
+html+='</div>';
+});
+document.getElementById("grid").innerHTML=html||"<p>No service found</p>";
+}
+
+function addToCart(i){
+let s=styles[i];
+let found=cart.find(function(x){return x.name==s.name;});
+if(found)found.qty++;
+else cart.push({name:s.name,price:Number(s.price),qty:1});
+showCart();
+}
+
+function changeQty(i,amount){
+cart[i].qty+=amount;
+if(cart[i].qty<=0)cart.splice(i,1);
+showCart();
+}
+
+function cartTotal(){
+return cart.reduce(function(sum,i){return sum+i.price*i.qty;},0);
+}
+
+function showCart(){
+let html="";
+cart.forEach(function(i,index){
+html+='<div class="cart-item"><div><b>'+i.name+'</b><br>'+money(i.price)+' x '+i.qty+'</div>';
+html+='<div class="qty"><button onclick="changeQty('+index+',-1)">-</button> '+i.qty+' <button onclick="changeQty('+index+',1)">+</button><br><b>'+money(i.price*i.qty)+'</b></div></div>';
+});
+document.getElementById("cart").innerHTML=html||"<p>No items yet. Tap a service.</p>";
+let total=cartTotal();
+document.getElementById("subtotal").innerText=money(total);
+document.getElementById("total").innerText=money(total);
+document.getElementById("chargeBtn").innerText="CHARGE "+money(total);
+calcChange();
+}
+
+function setPay(method,btn){
+payment=method;
+document.querySelectorAll(".pay button").forEach(function(b){b.classList.remove("active");});
+btn.classList.add("active");
+if(method!="Cash")document.getElementById("paid").value=cartTotal();
+calcChange();
+}
+
+function calcChange(){
+let total=cartTotal();
+let paid=Number(document.getElementById("paid").value||0);
+let change=paid-total;
+document.getElementById("change").innerText=money(change>0?change:0);
+return change;
+}
+
+function clearCart(){
+cart=[];
+document.getElementById("paid").value="";
+showCart();
+}
+
+function charge(){
+if(cart.length0){alert("Add a service first");return;}
+let total=cartTotal();
+let paid=Number(document.getElementById("paid").value||0);
+if(payment!="Cash"&&paid0)paid=total;
+if(paid<total){alert("Amount paid is less than total");return;}
+let change=paid-total;
+let client=document.getElementById("client").value||"Walk-in Client";
+let phone=document.getElementById("phone").value||"";
+let staff=document.getElementById("staff").value;
+
+let sale={
+id:Date.now(),
+date:new Date().toISOString(),
+day:new Date().toISOString().slice(0,10),
+client:client,
+phone:phone,
+staff:staff,
+items:JSON.parse(JSON.stringify(cart)),
+total:total,
+paid:paid,
+change:change,
+method:payment
+};
+
+let sales=getData("sales");
+sales.push(sale);
+saveData("sales",sales);
+saveData("posSales",sales);
+
+makeSlip(sale);
+alert("Sale complete\nTotal: "+money(total)+"\nChange: "+money(change));
+clearCart();
+}
+
+function makeSlip(sale){
+let date=new Date(sale.date);
+let no="50-"+String(sale.id).slice(-6);
+let lines="";
+let text="50/50 SALON (PTY) LTD\n";
+text+="Slip No: "+no+"\n";
+text+=date.toLocaleString()+"\n";
+text+="Customer: "+sale.client+"\n";
+text+="Barber: "+sale.staff+"\n";
+text+="--------------------------\n";
+
+sale.items.forEach(function(i){
+let amount=i.price*i.qty;
+lines+="<div style='display:flex;justify-content:space-between'><span>"+i.name+" x"+i.qty+"</span><span>"+money(amount)+"</span></div>";
+text+=i.name+" x"+i.qty+" "+money(amount)+"\n";
+});
+
+text+="--------------------------\n";
+text+="TOTAL: "+money(sale.total)+"\n";
+text+="Paid ("+sale.method+"): "+money(sale.paid)+"\n";
+text+="Change: "+money(sale.change)+"\n";
+text+="--------------------------\n";
+text+="Thank you for your support!\nPlease come again.";
+
+localStorage.setItem("lastSlip",text);
+localStorage.setItem("lastSlipPhone",sale.phone||"");
+
+document.getElementById("receipt").innerHTML=
+"<div style='text-align:center'><h2 style='margin:0'>50/50 SALON</h2><div>(PTY) LTD</div>"+
+"<div>Slip No: "+no+"</div><div>"+date.toLocaleString()+"</div>"+
+"<div>Customer: "+sale.client+"</div><div>Barber: "+sale.staff+"</div></div><hr>"+
+lines+
+"<hr><div style='display:flex;justify-content:space-between;font-weight:bold'><span>TOTAL</span><span>"+money(sale.total)+"</span></div>"+
+"<div style='display:flex;justify-content:space-between'><span>Paid ("+sale.method+")</span><span>"+money(sale.paid)+"</span></div>"+
+"<div style='display:flex;justify-content:space-between'><span>Change</span><span>"+money(sale.change)+"</span></div>"+
+"<hr><div style='text-align:center'>Thank you for your support!<br>Please come again.</div>";
+}
+
+function printSlip(){
+if(!localStorage.getItem("lastSlip")){alert("Make a sale first");return;}
+window.print();
+}
+
+function sendSlipWhatsApp(){
+let text=localStorage.getItem("lastSlip");
+if(!text){alert("Make a sale first");return;}
+let phone=prompt("Customer WhatsApp number e.g. 0712345678",localStorage.getItem("lastSlipPhone")||"");
+if(!phone)return;
+phone=phone.replace(/\D/g,"");
+if(phone.startsWith("0"))phone="27"+phone.slice(1);
+window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(text),"_blank");
+}
+
+loadStaff();
+showStyles();
+showCart();
+</script>
+</body>
+</html>

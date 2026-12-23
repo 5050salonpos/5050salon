@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50/50 SALON (PTY) LTD - Login</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{
+margin:0;min-height:100vh;
+display:flex;justify-content:center;align-items:center;
+padding:18px;
+background:
+linear-gradient(rgba(3,18,45,0.82),rgba(3,18,45,0.88)),
+url("https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=1600");
+background-size:cover;
+background-position:center;
+}
+.loginCard{
+display:flex;
+width:1050px;max-width:100%;
+background:white;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 25px 60px rgba(0,0,0,0.55);
+}
+.left{
+width:43%;
+color:white;
+text-align:center;
+padding:38px 28px 24px;
+background:
+linear-gradient(rgba(4,31,79,0.88),rgba(3,20,54,0.96)),
+url("https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=1000");
+background-size:cover;
+background-position:center;
+}
+.logoCircle{
+width:125px;height:125px;
+margin:0 auto 14px;
+border:3px solid #ff7a00;
+border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+font-size:58px;
+background:rgba(255,255,255,0.08);
+}
+.left h1{
+font-family:Georgia,serif;
+font-size:52px;
+line-height:1.05;
+font-weight:normal;
+margin:8px 0;
+}
+.left h1 span{color:#ff7a00}
+.left h2{
+color:#ff7a00;
+letter-spacing:9px;
+font-size:19px;
+margin:10px 0;
+}
+.left .sub{color:#dbe7ff;font-size:17px}
+.line{
+height:1px;background:#ff7a0088;
+margin:22px 25px;
+position:relative;
+}
+.line span{
+position:absolute;top:-13px;left:50%;
+transform:translateX(-50%);
+background:#071f4d;
+padding:0 10px;color:#ff7a00;
+}
+.braidImg{
+width:100%;height:245px;
+object-fit:cover;
+border-radius:14px;
+margin-top:8px;
+box-shadow:0 12px 28px rgba(0,0,0,0.45);
+}
+.services{margin-top:18px;font-weight:bold}
+.services span{color:#ff7a00}
+.walk{font-style:italic;color:#dbe7ff;margin-top:7px}
+.right{
+width:57%;
+padding:48px 52px 0;
+background:linear-gradient(135deg,#ffffff,#f3f7ff);
+}
+.welcome{
+color:#ff6200;
+font-weight:bold;
+letter-spacing:2px;
+border-bottom:3px solid #ff7a00;
+display:inline-block;
+padding-bottom:7px;
+}
+.right h1{
+color:#071a38;
+font-size:40px;
+margin:18px 0 8px;
+}
+.right p{color:#555;font-size:17px}
+label{
+display:block;
+font-weight:bold;
+color:#071a38;
+margin:22px 0 8px;
+}
+.inputBox{
+display:flex;align-items:center;
+border:2px solid #cbd8ec;
+border-radius:10px;
+background:white;
+padding:0 14px;
+}
+.inputBox:focus-within{border-color:#ff7a00}
+.inputBox span{font-size:20px}
+.inputBox input{
+flex:1;border:none;outline:none;
+padding:16px 12px;font-size:16px;
+}
+.eye{cursor:pointer}
+.row{
+display:flex;justify-content:space-between;align-items:center;
+margin:18px 0;
+}
+.row a{color:#ff6200;text-decoration:none;font-weight:bold}
+.loginBtn{
+width:100%;padding:17px;
+border:none;border-radius:10px;
+background:linear-gradient(#ff8a00,#ff5e00);
+color:white;font-size:21px;font-weight:bold;
+letter-spacing:2px;cursor:pointer;
+box-shadow:0 10px 22px rgba(255,106,0,0.4);
+}
+.cancelBtn{
+display:block;margin:16px auto 0;
+padding:13px 48px;
+background:white;color:#071a38;
+border:2px solid #071a38;border-radius:10px;
+font-size:17px;font-weight:bold;cursor:pointer;
+}
+.staffOnly{
+text-align:center;color:#666;
+margin:26px 0;
+}
+.footer{
+background:#eaf0fa;
+margin:0 -52px;
+padding:17px 28px;
+display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+color:#071a38;font-weight:bold;
+}
+.footer small{
+width:100%;text-align:center;color:#666;font-weight:normal;
+}
+@media(max-width:800px){
+.loginCard{flex-direction:column}
+.left,.right{width:100%}
+.left h1{font-size:42px}
+.braidImg{height:190px}
+.right{padding:32px 24px 0}
+.right h1{font-size:32px}
+.footer{margin:0 -24px}
+}
+</style>
+</head>
+<body>
+
+<div class="loginCard">
+
+<div class="left">
+<div class="logoCircle">✂️</div>
+<h1>50<span>/</span>50<br>SALON</h1>
+<h2>(PTY) LTD</h2>
+<div class="sub">Salon POS Software</div>
+
+<div class="line"><span>✂</span></div>
+
+<img class="braidImg" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900">
+
+<div class="services">
+Braids <span>•</span> Weaves <span>•</span> Wigs <span>•</span> Natural Hair
+</div>
+<div class="walk">Walk-Ins Welcome</div>
+</div>
+
+<div class="right">
+<div class="welcome">WELCOME BACK</div>
+<h1>Login to Your Account</h1>
+<p>Please enter your username and password to continue.</p>
+
+<label>👤 Username</label>
+<div class="inputBox">
+<span>👤</span>
+<input id="txtUser" placeholder="Enter username">
+</div>
+
+<label>🔒 Password</label>
+<div class="inputBox">
+<span>🔒</span>
+<input id="txtPass" type="password" placeholder="Enter password">
+<span class="eye" onclick="showPass()">👁</span>
+</div>
+
+<div class="row">
+<label style="margin:0;font-weight:normal">
+<input type="checkbox" id="chkRemember" checked> Remember me
+</label>
+<a href="#" onclick="forgotPass()">Forgot Password?</a>
+</div>
+
+<button class="loginBtn" onclick="doLogin()">👤➜ LOGIN</button>
+<button class="cancelBtn" onclick="cancelLogin()">Cancel ✕</button>
+
+<div class="staffOnly">— For authorized staff only. —</div>
+
+<div class="footer">
+<span>🛡 Salon POS v1.0</span>
+<span>50/50 SALON</span>
+<small>© 2026 50/50 SALON (PTY) LTD. All rights reserved.</small>
+</div>
+</div>
+
+</div>
+
+<script>
+window.onload = function(){
+let savedUser = localStorage.getItem("rememberUser");
+if(savedUser){
+document.getElementById("txtUser").value = savedUser;
+}
+};
+
+function showPass(){
+let p = document.getElementById("txtPass");
+if(p.type == "password"){
+p.type = "text";
+}else{
+p.type = "password";
+}
+}
+
+function doLogin(){
+let u = document.getElementById("txtUser").value.trim();
+let p = document.getElementById("txtPass").value;
+
+if(u == "admin" && p == "1234"){
+if(document.getElementById("chkRemember").checked){
+localStorage.setItem("rememberUser", u);
+}else{
+localStorage.removeItem("rememberUser");
+}
+window.location.href = "dashboard.html";
+}else{
+alert("Wrong username or password");
+}
+}
+
+function cancelLogin(){
+document.getElementById("txtUser").value = "";
+document.getElementById("txtPass").value = "";
+}
+
+function forgotPass(){
+alert("Contact the salon owner / admin to reset your password.");
+}
+
+document.addEventListener("keydown", function(e){
+if(e.key == "Enter") doLogin();
+});
+</script>
+
+</body>
+</html>

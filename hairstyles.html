@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hairstyles</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sidebar">
+<h2>✂️ <span>&amp;</span> 50/50</h2><p>SALON (pty)LTD </p>
+<a href="dashboard.html">🏠 Dashboard</a>
+<a href="pos.html">🛒 POS</a>
+<a href="hairstyles.html" class="active">💇 Hairstyles</a>
+<a href="clients.html">👥 Clients</a>
+<a href="appointments.html">📅 Appointments</a>
+<a href="staff.html">👤 Staff</a>
+<a href="reports.html">📊 Reports</a>
+<a href="index.html">🚪 Logout</a>
+</div>
+
+<div class="main">
+<h1>Hairstyles / Price List</h1>
+
+<div class="panel">
+<h2 id="formTitle">Add New Style</h2>
+<input id="txtName" placeholder="Style name">
+<input id="txtPrice" type="number" placeholder="Price">
+<select id="selCat">
+<option>Adult</option>
+<option>Kids</option>
+<option>Hair Relax</option>
+</select>
+<button onclick="saveStyle()" id="saveBtn">Add Style</button>
+<button class="dark" onclick="cancelEdit()">Cancel</button>
+<button class="dark" onclick="resetStyles()">Reset Price List</button>
+</div>
+
+<div class="grid" id="gridBox"></div>
+</div>
+
+<script src="data.js"></script>
+<script>
+let stylesList = getStyles();
+let editIndex = -1;
+
+function showStyles(){
+let html = "";
+stylesList.forEach(function(s,i){
+html += '<div class="item">';
+html += '<img src="' + s.img + '">';
+html += "<h3>" + s.name + "</h3>";
+html += "<small>" + s.cat + "</small>";
+html += "<p>R" + s.price + "</p>";
+html += '<button onclick="editStyle(' + i + ')">Edit Price</button> ';
+html += '<button class="dark" onclick="delStyle(' + i + ')">Delete</button>';
+html += "</div>";
+});
+document.getElementById("gridBox").innerHTML = html;
+}
+
+function saveStyle(){
+let n = document.getElementById("txtName").value;
+let p = Number(document.getElementById("txtPrice").value);
+let c = document.getElementById("selCat").value;
+
+if(n == "" || p == 0){
+alert("Enter style name and price");
+return;
+}
+
+if(editIndex == -1){
+stylesList.push({name:n, price:p, cat:c, img:imgBarber});
+alert("Style added");
+}else{
+stylesList[editIndex].name = n;
+stylesList[editIndex].price = p;
+stylesList[editIndex].cat = c;
+alert("Price updated");
+}
+
+saveStyles(stylesList);
+cancelEdit();
+showStyles();
+}
+
+function editStyle(i){
+editIndex = i;
+document.getElementById("txtName").value = stylesList[i].name;
+document.getElementById("txtPrice").value = stylesList[i].price;
+document.getElementById("selCat").value = stylesList[i].cat;
+document.getElementById("formTitle").innerText = "Update Style / Price";
+document.getElementById("saveBtn").innerText = "Update Price";
+window.scrollTo(0,0);
+}
+
+function cancelEdit(){
+editIndex = -1;
+document.getElementById("txtName").value = "";
+document.getElementById("txtPrice").value = "";
+document.getElementById("formTitle").innerText = "Add New Style";
+document.getElementById("saveBtn").innerText = "Add Style";
+}
+
+function delStyle(i){
+if(confirm("Delete this style?")){
+stylesList.splice(i,1);
+saveStyles(stylesList);
+showStyles();
+}
+}
+
+function resetStyles(){
+localStorage.removeItem("styles");
+location.reload();
+}
+
+showStyles();
+</script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard - ✂️50/50 SALON</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+<div class="topLogo">✂️ 50<span>/</span>50 SALON<small>(PTY) LTD</small></div>
+<a href="dashboard.html" class="active">▦ Dashboard</a>
+<a href="pos.html">🛒 POS</a>
+<a href="hairstyles.html">✂️ Hairstyles</a>
+<a href="clients.html">👥 Clients</a>
+<a href="appointments.html">📅 Appointments</a>
+<a href="staff.html">👤 Staff</a>
+<a href="reports.html">📊 Reports</a>
+<input class="topSearch" placeholder="🔍 Search...">
+<div class="adminBox">
+<span>🔔</span>
+<img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200">
+<div><b>Admin</b><br><small>Owner</small></div>
+</div>
+</div>
+
+<div class="page">
+<div class="dashHead">
+<div>
+<h1>Dashboard</h1>
+<p id="welcomeText">Welcome back!</p>
+</div>
+<div>
+<p id="dateText"></p>
+<button class="dark" onclick="location.reload()">↻ Refresh</button>
+<button onclick="location.href='index.html'">Logout</button>
+</div>
+</div>
+
+<div class="statGrid">
+<div class="statCard">
+<div class="statIcon blueIcon">💰</div>
+<div><small>TODAY'S SALES</small><b id="todaySales">R0.00</b><span class="up">▲ Real POS sales</span></div>
+</div>
+<div class="statCard">
+<div class="statIcon pinkIcon">📅</div>
+<div><small>APPOINTMENTS TODAY</small><b id="todayApps">0</b><span class="up">▲ Booked</span></div>
+</div>
+<div class="statCard">
+<div class="statIcon greenIcon">👥</div>
+<div><small>TOTAL CLIENTS</small><b id="totalClients">0</b><span class="up">▲ Registered</span></div>
+</div>
+<div class="statCard">
+<div class="statIcon orangeIcon">👤</div>
+<div><small>STAFF ON DUTY</small><b id="totalStaff">0</b><span>Total staff</span></div>
+</div>
+</div>
+
+<div class="dashGrid">
+<div class="whiteCard">
+<h2>Sales Overview</h2>
+<p>Daily sales for the last 7 days</p>
+<canvas id="salesChart" width="700" height="300" style="width:100%"></canvas>
+</div>
+
+<div class="whiteCard">
+<h2>Top Services</h2>
+<p>Most sold on POS</p>
+<div id="topServices">No sales yet. Make a sale on POS.</div>
+</div>
+</div>
+
+<div class="dashGrid2">
+<div class="whiteCard">
+<h2>Today's Appointments</h2>
+<p><a href="appointments.html">View All ›</a></p>
+<table>
+<tr><th>Time</th><th>Client</th><th>Service</th><th>Status</th></tr>
+<tbody id="appsBox"></tbody>
+</table>
+</div>
+
+<div class="whiteCard">
+<h2>Quick Actions</h2><p> </p>
+<div class="quickGrid">
+<button class="quickBtn" style="background:#06245c" onclick="location.href='pos.html'">🛒<br>New Sale (POS)</button>
+<button class="quickBtn" style="background:#7b2ff7" onclick="location.href='appointments.html'">📅<br>New Appointment</button>
+<button class="quickBtn" style="background:#009688" onclick="location.href='clients.html'">👤+<br>Add Client</button>
+<button class="quickBtn" style="background:#ff7a00" onclick="location.href='reports.html'">📊<br>View Reports</button>
+</div>
+</div>
+
+<div class="whiteCard">
+<h2>Low Stock Alerts</h2>
+<p>Products to reorder</p>
+<div class="stockRow"><div><b>Argan Hair Oil</b><br><small>Only 3 left</small></div><button>Restock</button></div>
+<div class="stockRow"><div><b>Braiding Gel 500ml</b><br><small>Only 2 left</small></div><button>Restock</button></div>
+<div class="stockRow"><div><b>Relaxer Cream</b><br><small>Only 4 left</small></div><button>Restock</button></div>
+<p style="background:#eaf3ff;padding:13px;border-radius:10px">💡 Tip: Reorder braiding gel before weekend rush!</p>
+</div>
+</div>
+</div>
+
+<div class="statusBar">
+<span>🟢 System Ready</span>
+<span>50/50 SALON (PTY) LTD v1.0</span>
+<span>User: Admin | Main Branch</span>
+<span id="clockText"></span>
+</div>
+
+<script src="data.js"></script>
+<script>
+let sales = JSON.parse(localStorage.getItem("sales") || "[]");
+let clients = JSON.parse(localStorage.getItem("clients") || "[]");
+let apps = JSON.parse(localStorage.getItem("apps") || "[]");
+let staffList = JSON.parse(localStorage.getItem("staff") || "[]");
+
+let now = new Date();
+document.getElementById("dateText").innerText = "📅 " + now.toDateString();
+document.getElementById("welcomeText").innerText = "Welcome back! Here's what's happening today, " + now.toDateString() + ".";
+document.getElementById("clockText").innerText = "🕐 " + now.toLocaleTimeString();
+
+let todayTotal = 0;
+sales.forEach(function(s){
+let d = new Date(s.date);
+if(d.toDateString() == now.toDateString()) todayTotal += s.total;
+});
+
+let todayAppsList = apps.filter(function(a){
+return a.date == now.toISOString().slice(0,10);
+});
+
+document.getElementById("todaySales").innerText = "R" + todayTotal.toFixed(2);
+document.getElementById("todayApps").innerText = todayAppsList.length;
+document.getElementById("totalClients").innerText = clients.length;
+document.getElementById("totalStaff").innerText = staffList.length;
+
+let appsHtml = "";
+if(todayAppsList.length == 0){
+appsHtml = "<tr><td colspan='4'>No appointments today</td></tr>";
+}else{
+todayAppsList.forEach(function(a){
+appsHtml += "<tr><td>" + a.time + "</td><td><b>" + a.name + "</b></td><td>" + a.style + "</td><td><span class='status'>Scheduled</span></td></tr>";
+});
+}
+document.getElementById("appsBox").innerHTML = appsHtml;
+
+let serviceTotals = {};
+sales.forEach(function(s){
+s.items.forEach(function(x){
+if(!serviceTotals[x.name]) serviceTotals[x.name] = {qty:0,total:0};
+serviceTotals[x.name].qty += x.qty || 1;
+serviceTotals[x.name].total += x.price * (x.qty || 1);
+});
+});
+
+let topList = Object.keys(serviceTotals).map(function(name){
+return {name:name,qty:serviceTotals[name].qty,total:serviceTotals[name].total};
+}).sort(function(a,b){return b.total-a.total;}).slice(0,5);
+
+if(topList.length > 0){
+let max = topList[0].total;
+let html = "";
+topList.forEach(function(x){
+let percent = Math.round(x.total / max * 100);
+html += "<div class='topService'>";
+html += "<img src='https://images.unsplash.com/photo-1560066984-138dadb4c035?w=200'>";
+html += "<div><b>" + x.name + "</b><br><small>" + x.qty + " bookings</small>";
+html += "<div class='progress'><div style='width:" + percent + "%'></div></div></div>";
+html += "<div><b>R" + x.total + "</b><br><small>" + percent + "%</small></div>";
+html += "</div>";
+});
+document.getElementById("topServices").innerHTML = html;
+}
+
+let canvas = document.getElementById("salesChart");
+let ctx = canvas.getContext("2d");
+let dayTotals = [0,0,0,0,0,0,0];
+let dayNames = [];
+
+for(let i=6;i>=0;i--){
+let d = new Date();
+d.setDate(now.getDate()-i);
+dayNames.push(d.toLocaleDateString("en-ZA",{weekday:"short"}));
+sales.forEach(function(s){
+if(new Date(s.date).toDateString() == d.toDateString()){
+dayTotals[6-i] += s.total;
+}
+});
+}
+
+let maxSale = Math.max.apply(null, dayTotals);
+if(maxSale == 0) maxSale = 100;
+
+ctx.strokeStyle = "#ddd";
+for(let i=0;i<5;i++){
+let y = 30 + i*55;
+ctx.beginPath();ctx.moveTo(55,y);ctx.lineTo(680,y);ctx.stroke();
+ctx.fillStyle = "#666";
+ctx.fillText("R" + Math.round(maxSale - i*maxSale/4), 5, y+4);
+}
+
+dayTotals.forEach(function(total,i){
+let x = 80 + i*88;
+let h = total / maxSale * 210;
+ctx.fillStyle = "#a9c8ff";
+ctx.fillRect(x, 250-h, 48, h);
+ctx.fillStyle = "#333";
+ctx.fillText(dayNames[i], x+8, 275);
+ctx.fillText("R"+total, x+2, 240-h);
+});
+
+ctx.strokeStyle = "#0d4db3";
+ctx.lineWidth = 3;
+ctx.beginPath();
+dayTotals.forEach(function(total,i){
+let x = 104 + i*88;
+let y = 250 - total / maxSale * 210;
+if(i==0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+});
+ctx.stroke();
+</script>
+</body>
+</html>

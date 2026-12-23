@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clients</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sidebar">
+<h2>✂️ <span>&amp;</span> 50/50</h2><p>SALON (pty)LTD </p>
+<a href="dashboard.html">🏠 Dashboard</a><a href="pos.html">🛒 POS</a>
+<a href="hairstyles.html">💇 Hairstyles</a><a href="clients.html" class="active">👥 Clients</a>
+<a href="appointments.html">📅 Appointments</a><a href="staff.html">👤 Staff</a>
+<a href="reports.html">📊 Reports</a><a href="index.html">🚪 Logout</a>
+</div>
+<div class="main">
+<h1>Clients</h1>
+<div class="panel">
+<input id="txtName" placeholder="Full name">
+<input id="txtPhone" placeholder="Phone">
+<input id="txtStyle" placeholder="Favourite style">
+<button onclick="addClient()">Add Client</button>
+<input id="txtSearch" placeholder="Search..." onkeyup="showClients()">
+</div>
+<table><tr><th>Name</th><th>Phone</th><th>Style</th><th>Delete</th></tr>
+<tbody id="listBox"></tbody></table>
+</div>
+<script>
+let clients=JSON.parse(localStorage.getItem("clients")||"[]");
+function showClients(){
+let q=document.getElementById("txtSearch").value.toLowerCase();
+let html="";
+clients.forEach(function(c,i){
+if(c.name.toLowerCase().indexOf(q)==-1) return;
+html+="<tr><td>"+c.name+"</td><td>"+c.phone+"</td><td>"+c.style+'</td><td><button class="dark" onclick="delClient('+i+')">Delete</button></td></tr>';
+});
+document.getElementById("listBox").innerHTML=html;
+}
+function addClient(){
+clients.push({name:document.getElementById("txtName").value,phone:document.getElementById("txtPhone").value,style:document.getElementById("txtStyle").value});
+localStorage.setItem("clients",JSON.stringify(clients));showClients();
+}
+function delClient(i){clients.splice(i,1);localStorage.setItem("clients",JSON.stringify(clients));showClients();}
+showClients();
+</script>
+</body>
+</html>

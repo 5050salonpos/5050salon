@@ -1,0 +1,135 @@
+/* 50/50 SALON (PTY) LTD - style.css */
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:#f3f6fb;color:#222}
+a{color:#0d4db3}
+
+/* BUTTONS + INPUTS */
+input,select,textarea{padding:13px;margin:5px;font-size:16px;border-radius:9px;border:1.5px solid #cbd8ec;background:white;outline:none}
+input:focus,select:focus{border-color:#ff7a00;box-shadow:0 0 0 3px #ff7a0033}
+button{background:linear-gradient(#ff8a00,#ff6200);color:white;border:none;font-weight:bold;cursor:pointer;padding:13px;margin:5px;font-size:16px;border-radius:9px;transition:0.2s}
+button:hover{transform:translateY(-1px);box-shadow:0 6px 16px #ff7a0055}
+button.dark{background:#071a38}
+button.danger{background:#d92d20}
+button.green{background:#079447}
+
+/* OLD SIDEBAR - for POS, Clients, Reports pages */
+.sidebar{position:fixed;left:0;top:0;width:235px;height:100%;background:linear-gradient(#0a2a63,#04163a);color:white;padding:22px 16px;overflow:auto;z-index:20}
+.sidebar h2{margin:0;font-family:Georgia,serif;font-size:28px;line-height:1.15}
+.sidebar h2 span{color:#ff7a00}
+.sidebar p{color:#ff7a00;letter-spacing:4px;font-weight:bold;margin:5px 0 25px;font-size:13px}
+.sidebar a{display:block;color:white;text-decoration:none;padding:13px 14px;margin:6px 0;border-radius:9px;font-weight:bold}
+.sidebar a:hover,.sidebar a.active{background:#ff7a00}
+.main{margin-left:235px;padding:26px}
+.main h1{color:#0a2a63;margin-top:0;font-size:36px}
+
+/* NEW TOPBAR - for Dashboard */
+.topbar{background:linear-gradient(90deg,#06245c,#04163a);color:white;display:flex;align-items:center;gap:6px;padding:10px 20px;flex-wrap:wrap;position:sticky;top:0;z-index:30;box-shadow:0 5px 18px #0004}
+.topLogo{font-family:Georgia,serif;font-size:24px;line-height:1;margin-right:16px;white-space:nowrap}
+.topLogo span{color:#ff7a00}
+.topLogo small{display:block;color:#ff7a00;letter-spacing:5px;font-family:Arial;font-size:11px;font-weight:bold;margin-top:3px}
+.topbar a{color:white;text-decoration:none;padding:12px 15px;border-radius:9px;font-weight:bold}
+.topbar a:hover,.topbar a.active{background:#0d4db3;box-shadow:inset 0 -3px #ff7a00}
+.topSearch{margin-left:auto;border:none;border-radius:9px;padding:12px;width:220px}
+.adminBox{display:flex;align-items:center;gap:10px}
+.adminBox img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #ff7a00}
+.page{padding:24px;max-width:1500px;margin:auto}
+
+/* CARDS + PANELS + TABLES */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.card{background:white;padding:24px;border-radius:14px;box-shadow:0 4px 16px #0002;border-top:5px solid #ff7a00}
+.card b{font-size:30px;color:#0a2a63}
+.panel,.whiteCard{background:white;padding:20px;border-radius:15px;box-shadow:0 4px 16px #0002;margin-top:15px}
+.whiteCard{margin-top:0}
+.whiteCard h2{color:#071a38;margin:0}
+.whiteCard p{color:#666;margin:5px 0 16px}
+table{width:100%;background:white;border-collapse:collapse;margin-top:15px;border-radius:12px;overflow:hidden}
+th{background:#071a38;color:white;text-align:left}
+th,td{padding:13px;border-bottom:1px solid #e5eaf2;text-align:left}
+tr:hover td{background:#f7faff}
+.status{background:#dcf7ee;color:#087a35;padding:5px 11px;border-radius:20px;font-weight:bold;font-size:13px;white-space:nowrap}
+
+/* HAIRSTYLE GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:15px;margin-top:15px}
+.item{background:white;border-radius:14px;overflow:hidden;text-align:center;cursor:pointer;box-shadow:0 4px 16px #0002;padding-bottom:13px;transition:0.2s}
+.item:hover{outline:3px solid #ff7a00;transform:translateY(-3px)}
+.item img{width:100%;height:140px;object-fit:cover;display:block}
+.item h3{color:#0a2a63;margin:11px 6px 4px}
+.item p{color:#ff6200;font-weight:bold;font-size:21px;margin:5px}
+
+/* DASHBOARD */
+.dashHead{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px}
+.dashHead h1{color:#071a38;font-size:42px;margin:0}
+.dashHead p{color:#555}
+.statGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0}
+.statCard{background:white;border-radius:15px;padding:20px;display:flex;align-items:center;gap:16px;box-shadow:0 4px 16px #0002}
+.statIcon{width:68px;height:68px;min-width:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px}
+.blueIcon{background:#e3edff}.pinkIcon{background:#ffe4f1}.greenIcon{background:#dcf7ee}.orangeIcon{background:#fff0d6}
+.statCard small{color:#555;font-weight:bold;letter-spacing:1px}
+.statCard b{display:block;font-size:31px;color:#071a38;margin:4px 0}
+.up{color:#079447;font-weight:bold;font-size:14px}
+.dashGrid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.dashGrid2{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px;margin-top:16px}
+.topService{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.topService img{width:58px;height:48px;border-radius:9px;object-fit:cover}
+.progress{height:9px;background:#e8edf5;border-radius:20px;overflow:hidden;margin-top:7px}
+.progress div{height:100%;background:#ff7a00;border-radius:20px}
+.quickGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quickBtn{padding:24px 8px;border-radius:13px;color:white;font-size:16px;margin:0}
+.stockRow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:13px 0}
+.statusBar{background:white;padding:12px 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #ddd;margin-top:20px;font-size:14px}
+
+/* POS */
+.posLayout{display:grid;grid-template-columns:1fr 370px;gap:16px;align-items:start;margin-top:16px}
+.posHeader{background:linear-gradient(135deg,#0a2a63,#071a38);color:white;padding:22px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;box-shadow:0 8px 24px #071a3840}
+.posHeader h1{color:white;margin:0;font-size:32px}
+.posHeader p{margin:4px 0 0;color:#ffd1a3}
+.posHeader input{width:300px;max-width:100%;border:none;border-radius:30px;padding:15px 20px;margin:0}
+.catBar{margin:16px 0}
+.catBtn{background:white;color:#0a2a63;border:2px solid #dbe4f3;border-radius:30px;padding:11px 22px}
+.catBtn.active{background:#ff7a00;color:white;border-color:#ff7a00}
+.productCard{background:white;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 5px 18px #0002;transition:0.2s;position:relative}
+.productCard:hover{transform:translateY(-4px);box-shadow:0 12px 26px #0003;outline:2px solid #ff7a00}
+.productCard img{width:100%;height:150px;object-fit:cover;display:block}
+.priceBadge{position:absolute;top:10px;right:10px;background:#ff7a00;color:white;font-weight:bold;padding:7px 12px;border-radius:20px;box-shadow:0 4px 10px #0004}
+.catBadge{position:absolute;top:10px;left:10px;background:rgba(7,26,56,0.85);color:white;font-size:12px;padding:6px 10px;border-radius:20px}
+.productBody{padding:14px;text-align:left}
+.productBody h3{margin:0 0 10px;color:#0a2a63;font-size:16px;min-height:38px}
+.addBtn{width:100%;border-radius:10px;padding:12px;margin:0}
+
+/* PROFESSIONAL CART */
+.cartPanel{background:white;border-radius:18px;box-shadow:0 10px 30px #0003;padding:20px;position:sticky;top:15px;border-top:6px solid #ff7a00}
+.cartTitle{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed #ddd;padding-bottom:12px}
+.cartTitle h2{margin:0;color:#0a2a63}
+.cartCount{background:#ff7a00;color:white;padding:5px 12px;border-radius:20px;font-weight:bold}
+.emptyCart{text-align:center;color:#888;padding:35px 10px;font-size:17px}
+.cartRow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:12px 0}
+.qtyBox{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qtyBtn{width:32px;height:32px;padding:0;margin:0;border-radius:50%}
+.totalRow{display:flex;justify-content:space-between;font-size:17px;margin:9px 0}
+.grandTotal{display:flex;justify-content:space-between;font-size:27px;font-weight:bold;color:#0a2a63;border-top:2px solid #071a38;padding-top:13px;margin-top:13px}
+.payTiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:10px 0}
+.payTile{background:#f3f6fb;color:#0a2a63;border:2px solid #dbe4f3;border-radius:12px;padding:14px 5px;font-size:15px;margin:0}
+.payTile.active{background:#071a38;color:white;border-color:#071a38}
+.quickMoney{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.quickMoney button{margin:0;padding:11px 2px}
+.changeBox{background:linear-gradient(135deg,#0a8a44,#06b65a);color:white;font-size:25px;font-weight:bold;text-align:center;padding:16px;border-radius:13px;margin:14px 0;line-height:1.25}
+.payBtn{width:100%;padding:18px;font-size:20px;border-radius:13px;background:linear-gradient(#ff8a00,#ff5e00);box-shadow:0 8px 18px #ff7a0055;margin:0}
+
+/* PHONE / TABLET */
+@media(max-width:1100px){
+.dashGrid,.dashGrid2{grid-template-columns:1fr}
+.posLayout{grid-template-columns:1fr}
+.cartPanel{position:static}
+.topSearch{margin-left:0;width:100%}
+}
+@media(max-width:750px){
+.sidebar{position:static;width:auto;height:auto}
+.sidebar a{display:inline-block}
+.main{margin-left:0;padding:16px}
+.main h1{font-size:30px}
+.page{padding:16px}
+.dashHead h1{font-size:34px}
+.topbar a{padding:10px}
+.adminBox{margin-left:auto}
+table{display:block;overflow-x:auto}
+}
